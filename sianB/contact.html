@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의 | 자유로운소프트</title>
+<script>try{if(sessionStorage.getItem('jy-intro')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('jy-intro','1')}}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+body{margin:0;background:#fff}
+a{color:#1F7F98}a:hover{color:#17687D}
+.opts.one{flex-wrap:nowrap;gap:6px}
+.opts.one .opt{flex:1 1 auto;padding:0 10px;white-space:nowrap}
+@media (max-width:820px){.opts.one{flex-wrap:wrap}.opts.one .opt{flex:0 0 auto;padding:0 16px}}
+
+
+/* mobile menu (site build) */
+@media (max-width:820px){
+  header.open{background:#04060B}
+  header.open .nav{display:flex !important;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0 !important;padding:8px 32px 24px;background:#04060B;border-top:1px solid rgba(255,255,255,.12)}
+  header.open .nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+
+.no-intro .intro{display:none}.no-intro .hero-intro [style*="animation-delay"]{animation-delay:.15s !important}.no-intro .draw{animation-delay:0s !important;animation-duration:1.6s !important}.no-intro .cue i{animation-delay:1s !important}</style>
+</head>
+<body>
+<div class="pa" style="width:100%;background:#fff">
+<header class="site-header" style="position:fixed;top:0;left:0;right:0;z-index:40">
+<div class="wrap" style="display:flex;align-items:center;gap:40px;height:84px">
+<a href="index.html" aria-label="주식회사 자유로운소프트 홈" style="display:flex;align-items:center;min-height:44px"><img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:42px;width:auto;display:block"></a>
+<nav class="nav" aria-label="주 메뉴" style="display:flex;gap:36px;flex:1 1 auto;justify-content:center"><a href="about.html">회사 소개</a><a href="business.html">사업 분야</a><a href="portfolio.html">포트폴리오</a><a href="ai-data.html">AI·데이터</a></nav>
+<a class="btn b-ghost hcta" href="contact.html" style="min-height:42px;padding:0 20px;font-size:14px">프로젝트 문의</a>
+<button class="menu" type="button" aria-expanded="false" aria-label="메뉴 열기" style="margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;color:#fff"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"></path></svg></button>
+</div>
+</header>
+<section class="subhero" style="position:relative;background:#04060B;color:#fff;overflow:hidden;padding:190px 0 124px">
+<canvas class="wave-canvas" aria-hidden="true" data-cfg='{"n": 26, "vh": 600, "base": 350, "f1": 0.0027, "f2": 0.0009, "ip": 0.19, "ip2": 0.07, "a1": 50, "ai": 2.2, "a2": 70, "seed": 0.6, "flip": 1, "ov": 0.2}' style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:28px">
+<nav class="in" aria-label="현재 위치" style="display:flex;gap:10px;font-size:14px;color:rgba(255,255,255,.55);animation-delay:0s"><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">Home</a><span aria-hidden="true">/</span><span style="color:rgba(255,255,255,.85)">문의</span></nav>
+<span class="lbl lbl-d in" style="animation-delay:.05s">Contact</span>
+<h1 style="margin:0;font-size:clamp(38px,5.6vw,80px);line-height:1.15;font-weight:700;letter-spacing:-0.04em;color:#fff"><span class="ln"><span style="animation-delay:0.10s">어떤 고민이든</span></span><span class="ln"><span style="animation-delay:0.25s">편하게 이야기해 주세요</span></span></h1>
+<p class="in" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:rgba(255,255,255,.72);max-width:640px;animation-delay:.5s">아직 요구사항이 정리되지 않았어도 괜찮습니다.<br>지금 겪고 있는 불편이나 만들고 싶은 서비스를 알려 주시면, 담당자가 내용을 확인한 뒤 필요한 것과 진행 방법을 함께 정리해 드립니다.</p>
+
+</div>
+</section>
+<section class="sec" style="padding:120px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:64px 50px;align-items:flex-start">
+<aside class="rv" style="flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:40px;position:sticky;top:40px">
+<div style="display:flex;flex-direction:column;gap:14px"><span class="lbl">Inquiry</span><h2 class="h2" style="font-size:clamp(26px,2.6vw,34px)">프로젝트 문의</h2></div>
+<div class="card" style="gap:20px;max-width:calc(100% - 30px)">
+<span class="lbl">Process</span>
+<h3 class="h3" style="margin-top:-10px">문의 후 이렇게 진행됩니다</h3>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px">
+<li style="display:flex;gap:14px;align-items:baseline"><span class="lbl">01</span><span style="font-size:15px;line-height:1.5">접수 확인</span></li>
+<li style="display:flex;gap:14px;align-items:baseline"><span class="lbl">02</span><span style="font-size:15px;line-height:1.5">담당자 배정과 연락</span></li>
+<li style="display:flex;gap:14px;align-items:baseline"><span class="lbl">03</span><span style="font-size:15px;line-height:1.5">상담과 요구사항 확인</span></li>
+<li style="display:flex;gap:14px;align-items:baseline"><span class="lbl">04</span><span style="font-size:15px;line-height:1.5">필요 인력·기간 산정과 견적</span></li>
+<li style="display:flex;gap:14px;align-items:baseline"><span class="lbl">05</span><span style="font-size:15px;line-height:1.5">계약</span></li>
+</ol>
+</div>
+</aside>
+
+<form class="rv" aria-label="프로젝트 문의 양식" style="flex:2 1 600px;margin-top:111px;display:flex;flex-direction:column;gap:36px">
+<fieldset class="fld"><legend>문의 분야 <span class="req">(필수)</span></legend><div class="opts one"><label class="opt"><input type="radio" name="field" checked>공공(B2G)</label><label class="opt"><input type="radio" name="field">기업 업무 시스템</label><label class="opt"><input type="radio" name="field">웹·앱 서비스</label><label class="opt"><input type="radio" name="field">AI·데이터</label><label class="opt"><input type="radio" name="field">데이터바우처</label><label class="opt"><input type="radio" name="field">자체 솔루션</label><label class="opt"><input type="radio" name="field">기타</label></div></fieldset>
+<fieldset class="fld"><legend>문의 유형 <span class="req">(필수)</span></legend><div class="opts"><label class="opt"><input type="radio" name="type" checked>신규 구축</label><label class="opt"><input type="radio" name="type">기존 시스템 고도화</label><label class="opt"><input type="radio" name="type">유지보수</label><label class="opt"><input type="radio" name="type">견적 문의</label></div></fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<div class="fld"><label for="org">회사·기관명 <span class="req">(필수)</span></label><input id="org" class="inp" type="text" placeholder="회사 또는 기관명을 입력해 주세요"></div>
+<div class="fld"><label for="name">담당자 이름 <span class="req">(필수)</span></label><input id="name" class="inp" type="text" placeholder="이름을 입력해 주세요"></div>
+<div class="fld"><label for="tel">연락처 <span class="req">(필수)</span></label><input id="tel" class="inp" type="tel" placeholder="연락 가능한 번호"></div>
+<div class="fld"><label for="mail">이메일 <span class="req">(필수)</span></label><input id="mail" class="inp" type="email" placeholder="답변받을 이메일"></div>
+<div class="fld"><label for="when">희망 일정</label><select id="when" class="inp"><option>미정</option><option>1개월 이내</option><option>3개월 이내</option><option>6개월 이내</option></select></div>
+<div class="fld"><label for="budget">예산 범위</label><select id="budget" class="inp"><option>미정</option><option>[구간 확인 필요]</option></select></div>
+</div>
+<div class="fld"><label for="msg">문의 내용 <span class="req">(필수)</span></label><textarea id="msg" class="inp" placeholder="현재 상황과 필요한 내용을 자유롭게 적어 주세요" style="min-height:200px;padding:16px;resize:vertical"></textarea></div>
+<div class="fld"><span id="file-lbl" style="font-size:14px;font-weight:600;color:#0B0D12">첨부 파일 (기획서, 참고 자료)</span><label class="drop" for="file" aria-labelledby="file-lbl file-hint" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:24px;border:1.5px dashed #C9CFD8;border-radius:12px;background:#FAFBFC;position:relative;cursor:pointer;text-align:center;transition:border-color .2s,background .2s"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A90A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg><span id="file-hint" style="font-weight:400;font-size:14px;line-height:1.6;color:#8A90A0">파일을 이곳에 끌어다 놓거나 클릭해서 선택하세요<br><span style="font-size:13px;color:#A6ABB7">PDF, PPT, DOC, HWP, 이미지 · 최대 20MB</span></span><span class="drop-name" style="font-size:14px;font-weight:600;color:#1F7F98"></span><input id="file" type="file" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:8px">
+<label style="display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer"><input type="checkbox" style="width:18px;height:18px;accent-color:#3EB1CE"> 개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span> <a href="#" style="font-size:14px">내용 보기</a></label>
+<button type="button" class="btn b-point" style="min-width:220px">문의 보내기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</form>
+
+</div>
+</section>
+
+<footer style="background:#05070C;color:rgba(255,255,255,.55);padding:56px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;font-size:14px;line-height:1.8">
+<img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:36px;width:auto;display:block">
+<div style="flex:1 1 420px">자유로운소프트 · 대표 [확인 필요] · 사업자등록번호 458-81-01454<br>본사 서울특별시 금천구 가산디지털1로 168, C동 513호 (가산동, 우림라이온스밸리) · TEL 1599-7403 · jin@jayuroun.com<div style="margin-top:10px;color:rgba(255,255,255,.4)">개인정보처리방침 · © 2026 Jayuroun Soft</div></div>
+</div>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.menu').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('header');var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');});});
+(function(){var im=document.querySelector('.hero-px');if(!im||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function f(){var p=Math.min(1,Math.max(0,scrollY/900));im.style.transform='translateY('+(-4+10*p)+'%) scale(1.12)';}addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('.hero-intro');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t=h.querySelector('h1'),c=h.querySelector('.cue');function f(){var p=Math.min(1,Math.max(0,scrollY/480)),H=Math.min(innerHeight,1400);h.style.height=(H+(740-H)*p)+'px';h.style.paddingTop=(120-16*p)+'px';h.style.paddingBottom=(80-32*p)+'px';var a=Math.min(108,Math.max(42,innerWidth*0.076)),b=Math.min(78,Math.max(36,innerWidth*0.054));t.style.fontSize=(a+(b-a)*p)+'px';var w=h.querySelector('.hero-wrap');if(w)w.style.maxWidth=(1344-104*p)+'px';if(c)c.style.opacity=1-Math.min(1,scrollY/160);}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+(function(){var h=document.querySelector('.site-header');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()')))return;function f(){h.classList.toggle('scrolled',scrollY>40);var w=h.querySelector('.wrap');if(document.querySelector('.hero-intro')&&w){var p=Math.min(1,Math.max(0,scrollY/480));w.style.maxWidth=(1344-104*p)+'px';}}addEventListener('scroll',f,{passive:true});f();})();
+(function(){document.querySelectorAll('label.drop').forEach(function(d){var inp=d.querySelector('input[type=file]'),nm=d.querySelector('.drop-name');function show(fs){nm.textContent=fs&&fs.length?[].map.call(fs,function(f){return f.name;}).join(', '):'';}function on(v){d.style.borderColor=v?'#3EB1CE':'';d.style.background=v?'#EEF8FB':'';}['dragenter','dragover'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(1);});});['dragleave','drop'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(0);});});d.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length){try{inp.files=e.dataTransfer.files;}catch(_){}show(e.dataTransfer.files);}});inp.addEventListener('change',function(){show(inp.files);});});})();
+(function(){var shots=document.querySelectorAll('.shot[data-full]');if(!shots.length)return;var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','화면 크게 보기');lb.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';document.body.appendChild(lb);var im=lb.querySelector('img'),cl=lb.querySelector('button'),last=null;function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}shots.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.getAttribute('data-full');im.alt=a.querySelector('img').alt;lb.classList.add('on');document.body.style.overflow='hidden';cl.focus();});});lb.addEventListener('click',function(e){if(e.target!==im)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
+/* prevent-hash */document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+(function(){var yn=document.querySelector('nav[aria-label="연도 필터"]'),tn=document.querySelector('nav[aria-label="사업 종류 필터"]');if(!yn||!tn)return;var pg=document.querySelector('nav[aria-label="페이지"]');var cards=[].slice.call(document.querySelectorAll('.work[data-pg]'));var Y='all',T='all',page=1,N=12;function okY(w,y){return y==='all'||w.dataset.year===y;}function okT(w,t){return t==='all'||(' '+w.dataset.tags+' ').indexOf(' '+t+' ')>-1;}function counts(){yn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,c.dataset.y)&&okT(w,T);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});tn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,Y)&&okT(w,c.dataset.t);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});}function render(){var list=cards.filter(function(w){return okY(w,Y)&&okT(w,T);});var pages=Math.max(1,Math.ceil(list.length/N));if(page>pages)page=pages;cards.forEach(function(w){w.style.display='none';});list.forEach(function(w,i){if(Math.floor(i/N)+1===page)w.style.display='flex';});counts();if(pg){pg.innerHTML='';for(var k=1;k<=pages;k++){var a=document.createElement('a');a.className='chip'+(k===page?' on':'');a.href='#';a.textContent=k;a.style.cssText='min-width:44px;justify-content:center;padding:0';if(k===page)a.setAttribute('aria-current','page');(function(k){a.addEventListener('click',function(e){e.preventDefault();page=k;render();scrollTo({top:yn.getBoundingClientRect().top+scrollY-140,behavior:'smooth'});});})(k);pg.appendChild(a);}pg.style.display=pages>1?'flex':'none';}var g=document.querySelector('.pf-empty');if(g)g.style.display=list.length?'none':'block';}function bind(nav,set){nav.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();nav.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current');});c.classList.add('on');c.setAttribute('aria-current','true');set(c);page=1;render();});});}bind(yn,function(c){Y=c.dataset.y;});bind(tn,function(c){T=c.dataset.t;});render();})();
+</script>
+<script src="assets/waves.js"></script>
+</body>
+</html>
