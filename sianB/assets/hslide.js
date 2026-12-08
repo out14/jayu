@@ -516,6 +516,7 @@
   }
   // 로고 띠 → O-View: 띠가 사라지고 첫 로고 카드가 창 크기로 커진다
   function fromClients() {
+    if (window.ovPreset) window.ovPreset(3);                   // O-View 데모는 마지막(전체 보기)으로
     var g = ghostFrom(logoRect(), 'logo');
     stripOn(false); flags(3); hideCards(0);
     if (!ghostShown()) ghostSet(g.r, g.m, 0);
@@ -613,6 +614,8 @@
   // 입력 한 번 처리. dir: 1 아래, -1 위
   function step(dir) {
     if (Date.now() < lockUntil) return;
+    // 07 Our Solution: O-View 기능 데모(ovdemo.js)가 하위 단계를 먼저 넘긴다
+    if (locked && pf && idx === PF0 + 3 && window.ovStep && window.ovStep(dir)) { lockUntil = Date.now() + (dir > 0 ? 1200 : 600); return; }
     if (locked) {
       if (dir > 0) { if (idx < LAST) go(idx + 1); else leave(); }
       else if (idx > 0) go(idx - 1);
