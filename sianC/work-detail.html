@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인천 서구청 민원통합시스템 | 자유로운소프트</title>
+<script>try{if(sessionStorage.getItem('jy-intro')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('jy-intro','1')}}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+body{margin:0;background:#fff}
+a{color:#1F7F98}a:hover{color:#17687D}
+.hero-px{transform:scale(1.12)}
+@supports (animation-timeline: scroll()){.hero-px{animation:hero-px linear both;animation-timeline:scroll(root);animation-range:0 900px}}
+@keyframes hero-px{from{transform:translateY(-4%) scale(1.12)}to{transform:translateY(6%) scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.hero-px{animation:none}}
+.shot{cursor:zoom-in}
+.shot img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.04)}
+.shot-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,6,11,.55);opacity:0;transition:opacity .25s}
+.shot-ov span{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#0B0D12;font-size:15px;font-weight:700}
+.shot:hover .shot-ov,.shot:focus-visible .shot-ov{opacity:1}
+.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:60px 40px;background:rgba(4,6,11,.82)}
+.lb.on{display:flex}
+.lb img{max-width:min(1400px,100%);max-height:100%;border-radius:8px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);background:#fff}
+.lb button{position:absolute;top:20px;right:24px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.22)}
+
+/* ---- C안 공통 ---- */
+.to-top{position:fixed;right:40px;bottom:40px;z-index:45;width:64px;height:64px;box-sizing:border-box;border:2px solid #111;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:15px;font-weight:500;letter-spacing:.02em;text-decoration:none}
+.to-top svg{position:absolute;left:50%;top:-14px;transform:translateX(-50%);color:#111}
+.to-top:hover{background:#111;color:#fff}
+.in,.rv,.ln>span,.drift{animation:none !important;opacity:1 !important;transform:none !important}
+header.site-header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;animation:hdr-bg2 linear both;animation-timeline:scroll(root);animation-range:0 160px}
+header.site-header.scrolled{background:#2b313d}
+@keyframes hdr-bg2{from{background:rgba(43,49,61,0)}to{background:#2b313d}}
+.gf{transform-box:fill-box;transform-origin:center;animation:gf-float 6s ease-in-out infinite alternate}
+.gf2{animation-duration:7s;animation-delay:-2s}.gf3{animation-duration:8s;animation-delay:-4s}.gf4{animation-duration:6.5s;animation-delay:-1s}.gf5{animation-duration:5.5s;animation-delay:-3s}.gf6{animation-duration:7.5s;animation-delay:-5s}.gf7{animation-duration:6s;animation-delay:-2.5s}
+@keyframes gf-float{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+@keyframes gf-up{to{translate:0 -70px}}
+@keyframes gf-down{to{translate:0 50px}}
+.gf1,.gf3,.gf5,.gf7{animation-name:gf-float,gf-up;animation-duration:6s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 900px}
+.gf2,.gf4,.gf6{animation-name:gf-float,gf-down;animation-duration:7s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 900px}
+.hero-geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3}
+.pfc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:0 110px 40px 36px;aspect-ratio:4/3;overflow:hidden;background:#222;color:#fff;border-radius:0}
+.pfc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
+.pfc::after{content:"";position:absolute;inset:0;background:rgba(20,24,34,.55);transition:background .35s}
+.pfc-c,.pfc-t{position:relative;z-index:1}
+.pfc,.pfc:hover,.pfc:focus,.pfc *{text-decoration:none !important}
+.pfc-arr{position:absolute;z-index:1}
+.pfc-c{font-size:17px;font-weight:800;color:#5FD3F5;line-height:1.2}
+.pfc-t{font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;color:#fff}
+.pfc-arr{right:36px;bottom:50px;width:44px;height:2px;background:#fff;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.pfc-arr::after{content:"";position:absolute;right:1px;top:-6px;width:14px;height:14px;box-sizing:border-box;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.pfc:hover img{opacity:0}
+.pfc:hover::after{background:#7A16F5}
+.pfc:hover .pfc-arr,.pfc:focus-visible .pfc-arr{opacity:1;transform:none}
+.pfc:focus-visible::after{background:#7A16F5}
+@media (max-width:900px){.pfc{padding:0 80px 28px 24px}.pfc-t{font-size:21px}}
+.pf-grid{position:relative}
+@supports (animation-timeline: scroll()){
+.gf1,.gf3,.gf5{animation-name:gf-float,gf-up;animation-duration:6s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+.gf2,.gf4,.gf6{animation-name:gf-float,gf-down;animation-duration:7s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+}
+.dark,.sec.dark{background:#323948 !important}
+.subhero{background:#323948 !important}
+.subhero .wrap{align-items:center;text-align:center}
+.subhero .wrap>nav{justify-content:center}
+.subhero .wrap>p.in{max-width:760px !important}
+.subhero .wrap>div{justify-content:center}
+.subhero .wrap>dl{align-self:stretch;text-align:left}
+.pfc.work{gap:12px;color:#fff !important}
+.pfc.work .thumb{display:none}
+div:has(>.pfc){gap:8px !important}
+.card,.thumb,.shot,.shot-ov{border-radius:8px !important}
+.shot{box-shadow:none !important;border:1px solid #E3E7EE}
+
+
+
+/* mobile menu (site build) */
+@media (max-width:820px){
+  header.open{background:#04060B}
+  header.open .nav{display:flex !important;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0 !important;padding:8px 32px 24px;background:#04060B;border-top:1px solid rgba(255,255,255,.12)}
+  header.open .nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+
+.no-intro .intro{display:none}.no-intro .hero-intro [style*="animation-delay"]{animation-delay:.15s !important}.no-intro .draw{animation-delay:0s !important;animation-duration:1.6s !important}.no-intro .cue i{animation-delay:1s !important}</style>
+</head>
+<body>
+<div class="pa" style="width:100%;background:#fff">
+<header class="site-header" style="position:fixed;top:0;left:0;right:0;z-index:40">
+<div class="wrap" style="display:flex;align-items:center;gap:40px;height:84px">
+<a href="index.html" aria-label="주식회사 자유로운소프트 홈" style="display:flex;align-items:center;min-height:44px"><img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:42px;width:auto;display:block"></a>
+<nav class="nav" aria-label="주 메뉴" style="display:flex;gap:36px;flex:1 1 auto;justify-content:center"><a href="about.html">회사 소개</a><a href="business.html">사업 분야</a><a href="portfolio.html" class="on" aria-current="page">포트폴리오</a><a href="ai-data.html">AI·데이터</a></nav>
+<a class="btn b-ghost hcta" href="contact.html" style="min-height:42px;padding:0 20px;font-size:14px">프로젝트 문의</a>
+<button class="menu" type="button" aria-expanded="false" aria-label="메뉴 열기" style="margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;color:#fff"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"></path></svg></button>
+</div>
+</header>
+<section class="subhero" style="position:relative;background:#323948;color:#fff;overflow:hidden;padding:190px 0 124px">
+<img class="hero-px" src="assets/work-hero.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(50,57,72,.82) 0%,rgba(50,57,72,.7) 45%,rgba(50,57,72,.9) 100%)"></div>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:28px">
+
+<span class="lbl lbl-d in" style="animation-delay:.05s">Public SI · Web</span>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.15; font-weight: 700; letter-spacing: -0.04em; color: #fff"><span class="ln"><span style="animation-delay:0.10s">인천 서구청</span></span><span class="ln"><span style="animation-delay:0.25s">민원통합관리시스템 기능개선</span></span></h1>
+<p class="in" style="margin:0;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.72);animation-delay:.45s">인천광역시 서구청 · 공공 SI(용역) · 2021.07 ~ 2021.11</p>
+<div class="in" style="display:flex;flex-wrap:wrap;gap:8px;animation-delay:.5s"><span style="display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;background:#3EB1CE;color:#fff;font-size:13px;font-weight:700">Web</span><span style="display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:13px;font-weight:600">#지자체</span><span style="display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:13px;font-weight:600">#민원</span><span style="display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:13px;font-weight:600">#공공</span></div>
+
+<dl class="in" style="margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25);animation-delay:.6s">
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">정식 사업명</dt><dd style="margin:0;font-size:16px;font-weight:600">민원통합관리시스템 기능개선</dd></div>
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">발주처</dt><dd style="margin:0;font-size:16px;font-weight:600">인천광역시 서구청</dd></div>
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">발주처 구분</dt><dd style="margin:0;font-size:16px;font-weight:600">지방자치단체</dd></div>
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">유형</dt><dd style="margin:0;font-size:16px;font-weight:600">공공 SI(용역)</dd></div>
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">기간</dt><dd style="margin:0;font-size:16px;font-weight:600">2021.07.01 ~ 2021.11.12</dd></div>
+<div style="display:flex;flex-direction:column;gap:8px"><dt style="font-size:13px;color:rgba(255,255,255,.55)">상태</dt><dd style="margin:0;font-size:16px;font-weight:600">완료</dd></div>
+</dl>
+</div>
+</section>
+
+
+<section style="padding:0;position:relative;z-index:2">
+<div class="wrap"><div class="rv" style="margin-top:-40px;position:relative;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #E3E7EE"><img src="assets/detail/d-main.jpg" alt="인천 서구청 민원 통계시스템 부서별 민원 화면" style="display:block;width:100%;height:auto"></div></div>
+</section>
+<section style="padding:40px 0 60px">
+<div class="wrap">
+<div class="row2 rv" style="border:0"><div style="display:flex;flex-direction:column;gap:14px"><span class="lbl">Overview</span><h2 class="h3" style="font-size:28px">프로젝트 소개</h2></div><div style="display:flex;flex-direction:column;gap:24px">
+<p class="lead">인천광역시 서구청의 민원통합관리시스템('소통1번가') 기능개선 사업입니다.<br>민원 통계시스템의 행정동별·부서별·키워드별 민원 화면을 개선해, 접수부터 처리까지의 현황을 한눈에 볼 수 있도록 했습니다.</p>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<li class="card" style="padding:24px;gap:10px"><strong style="font-size:17px">행정동별 민원</strong><span class="lead sm">지도와 표로 행정동별 민원 유형과 건수를 확인하고, 민원 상세를 바로 열어볼 수 있습니다.</span></li>
+<li class="card" style="padding:24px;gap:10px"><strong style="font-size:17px">부서별 민원</strong><span class="lead sm">부서별 접수·기한초과·미처리·처리 건수와 처리기한 준수율을 함께 보여줍니다.</span></li>
+<li class="card" style="padding:24px;gap:10px"><strong style="font-size:17px">키워드별 민원</strong><span class="lead sm">워드클라우드와 키워드별 목록으로 자주 접수되는 민원을 파악합니다.</span></li>
+</ul></div></div>
+</div>
+</section>
+
+<section class="sec soft" style="padding:120px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div class="head rv"><div><span class="lbl">Screens</span><h2 class="h2">주요 화면</h2></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<a class="shot rv" href="#" data-full="assets/detail/d-s1.jpg" aria-label="행정동별 민원 화면 크게 보기" style="border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 16px 40px -24px rgba(11,13,18,.28),0 1px 4px rgba(11,13,18,.05);position:relative;display:block"><img src="assets/detail/d-s1.jpg" alt="행정동별 민원 화면" style="display:block;width:100%;height:auto"><span class="shot-ov" aria-hidden="true"><span>+ 자세히 보기</span></span></a><a class="shot rv" href="#" data-full="assets/detail/d-s2.jpg" aria-label="민원 상세 팝업 화면 크게 보기" style="border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 16px 40px -24px rgba(11,13,18,.28),0 1px 4px rgba(11,13,18,.05);position:relative;display:block"><img src="assets/detail/d-s2.jpg" alt="민원 상세 팝업 화면" style="display:block;width:100%;height:auto"><span class="shot-ov" aria-hidden="true"><span>+ 자세히 보기</span></span></a><a class="shot rv" href="#" data-full="assets/detail/d-s3.jpg" aria-label="키워드별 민원 화면 크게 보기" style="border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 16px 40px -24px rgba(11,13,18,.28),0 1px 4px rgba(11,13,18,.05);position:relative;display:block"><img src="assets/detail/d-s3.jpg" alt="키워드별 민원 화면" style="display:block;width:100%;height:auto"><span class="shot-ov" aria-hidden="true"><span>+ 자세히 보기</span></span></a>
+</div>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-top:16px"><span class="lbl">Tech Stack</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag" style="background:#fff">전자정부 표준프레임워크</span><span class="tag" style="background:#fff">[언어]</span><span class="tag" style="background:#fff">[DB]</span><span class="tag" style="background:#fff">[인프라]</span></div></div>
+</div>
+</section>
+
+<section style="padding:0;border-top:1px solid #E3E6EC">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<a class="rv" href="#" style="display:flex;flex-direction:column;gap:10px;padding:48px 24px 48px 0;text-decoration:none;color:#0B0D12"><span class="lbl" style="color:#5A6070">← Previous</span><strong style="font-size:22px;letter-spacing:-0.03em">[이전 사례]</strong></a>
+<a class="rv" href="#" style="display:flex;flex-direction:column;gap:10px;padding:48px 0 48px 24px;text-decoration:none;color:#0B0D12;align-items:flex-end;text-align:right;border-left:1px solid #E3E6EC"><span class="lbl" style="color:#5A6070">Next →</span><strong style="font-size:22px;letter-spacing:-0.03em">[다음 사례]</strong></a>
+</div>
+</section>
+<section style="background:#3EB1CE;color:#fff;padding:84px 0;position:relative;overflow:hidden">
+<div class="wrap rv" style="position:relative;display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 560px;display:flex;flex-direction:column;gap:18px">
+<span class="lbl" style="color:#fff;opacity:.85">Contact</span>
+<h2 class="h2">진행 중인 고민을<br>편하게 이야기해 주세요</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px">
+<a class="btn b-dark" href="#">프로젝트 문의</a>
+<a class="btn b-ghost" href="#">회사소개서 받기</a>
+</div>
+</div>
+<img src="assets/c/contact.png" alt="확성기와 사람들 일러스트" style="display: block; width: 400px; height: auto; flex: 0 0 auto">
+</div>
+</section>
+<footer style="background: #05070C; color: rgba(255,255,255,.55); padding: 56px 0; position: relative">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;font-size:14px;line-height:1.8">
+<img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:36px;width:auto;display:block">
+<div style="flex:1 1 420px"><span>자유로운소프트 · 대표 홍진희 · 사업자등록번호 458-81-01454<br>서울특별시 금천구 가산디지털1로 168, C동 513호 (가산동, 우림라이온스밸리) · TEL 1599-7403 · jin@jayuroun.com</span><div style="margin-top:10px;color:rgba(255,255,255,.4)">Copyrightⓒ 2020. All rights reserved.</div></div>
+</div>
+<a href="#" class="to-top" aria-label="페이지 맨 위로" style="position: absolute; left: 1336px; top: -30px; bottom: 40px"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 27V2M2 8l6-6 6 6"></path></svg><span>TOP</span></a></footer>
+</div>
+<script>
+document.querySelectorAll('.menu').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('header');var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');});});
+(function(){var im=document.querySelector('.hero-px');if(!im||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function f(){var p=Math.min(1,Math.max(0,scrollY/900));im.style.transform='translateY('+(-4+10*p)+'%) scale(1.12)';}addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('.hero-intro');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t=h.querySelector('h1'),c=h.querySelector('.cue');function f(){var p=Math.min(1,Math.max(0,scrollY/480)),H=Math.min(innerHeight,1400);h.style.height=(H+(740-H)*p)+'px';h.style.paddingTop=(120-16*p)+'px';h.style.paddingBottom=(80-32*p)+'px';var a=Math.min(108,Math.max(42,innerWidth*0.076)),b=Math.min(78,Math.max(36,innerWidth*0.054));t.style.fontSize=(a+(b-a)*p)+'px';var w=h.querySelector('.hero-wrap');if(w)w.style.maxWidth=(1344-104*p)+'px';if(c)c.style.opacity=1-Math.min(1,scrollY/160);}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+(function(){var h=document.querySelector('.site-header');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()')))return;function f(){h.classList.toggle('scrolled',scrollY>40);var w=h.querySelector('.wrap');if(document.querySelector('.hero-intro')&&w){var p=Math.min(1,Math.max(0,scrollY/480));w.style.maxWidth=(1344-104*p)+'px';}}addEventListener('scroll',f,{passive:true});f();})();
+(function(){document.querySelectorAll('label.drop').forEach(function(d){var inp=d.querySelector('input[type=file]'),nm=d.querySelector('.drop-name');function show(fs){nm.textContent=fs&&fs.length?[].map.call(fs,function(f){return f.name;}).join(', '):'';}function on(v){d.style.borderColor=v?'#3EB1CE':'';d.style.background=v?'#EEF8FB':'';}['dragenter','dragover'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(1);});});['dragleave','drop'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(0);});});d.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length){try{inp.files=e.dataTransfer.files;}catch(_){}show(e.dataTransfer.files);}});inp.addEventListener('change',function(){show(inp.files);});});})();
+(function(){var shots=document.querySelectorAll('.shot[data-full]');if(!shots.length)return;var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','화면 크게 보기');lb.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';document.body.appendChild(lb);var im=lb.querySelector('img'),cl=lb.querySelector('button'),last=null;function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}shots.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.getAttribute('data-full');im.alt=a.querySelector('img').alt;lb.classList.add('on');document.body.style.overflow='hidden';cl.focus();});});lb.addEventListener('click',function(e){if(e.target!==im)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
+(function(){var gs=document.querySelectorAll('svg g.cta-ht');if(!gs.length)return;var BL=[[1235,120,230,0],[820,20,270,-1.8],[150,340,215,-3.4]],GAP=8,HT=3.4;var dots=[];BL.forEach(function(b){var cx=b[0],cy=b[1],R=b[2],off=b[3];for(var y=cy-R;y<=cy+R;y+=GAP)for(var x=cx-R;x<=cx+R;x+=GAP){if(x<-10||x>1450||y<-10||y>410)continue;var dd=(Math.abs(x-cx)+Math.abs(y-cy))/R;if(dd>1)continue;var f=Math.pow(1-dd,1.2);dots.push([x,y,0.35+2.1*f,0.1+0.38*f,dd,off]);}});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;gs.forEach(function(g){var svg=g.ownerSVGElement;var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';svg.parentNode.insertBefore(cv,svg);svg.style.display='none';var ctx=cv.getContext('2d'),W=0,H=0,vis=true;function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}size();addEventListener('resize',size);if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{rootMargin:'100px'}).observe(cv);function sm(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v);}function draw(ts){if(vis||rm){var t=ts/1000,k=Math.max(W/1440,H/400),ox=(W-1440*k)/2,oy=(H-400*k)/2;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';for(var i=0;i<dots.length;i++){var p=dots[i];var s=1;if(!rm){var ph=0.5-0.5*Math.cos(Math.PI*((t+p[5])/HT));s=0.5+0.75*sm((ph-p[4])/0.16+0.5);}ctx.globalAlpha=p[3];ctx.beginPath();ctx.arc(ox+p[0]*k,oy+p[1]*k,p[2]*s*k,0,6.2832);ctx.fill();}ctx.globalAlpha=1;}if(!rm)requestAnimationFrame(draw);}requestAnimationFrame(draw);});})();
+/* prevent-hash */document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+(function(){var yn=document.querySelector('nav[aria-label="연도 필터"]'),tn=document.querySelector('nav[aria-label="사업 종류 필터"]');if(!yn||!tn)return;var pg=document.querySelector('nav[aria-label="페이지"]');var cards=[].slice.call(document.querySelectorAll('.work[data-pg]'));var Y='all',T='all',page=1,N=12;function okY(w,y){return y==='all'||w.dataset.year===y;}function okT(w,t){return t==='all'||(' '+w.dataset.tags+' ').indexOf(' '+t+' ')>-1;}function counts(){yn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,c.dataset.y)&&okT(w,T);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});tn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,Y)&&okT(w,c.dataset.t);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});}function render(){var list=cards.filter(function(w){return okY(w,Y)&&okT(w,T);});var pages=Math.max(1,Math.ceil(list.length/N));if(page>pages)page=pages;cards.forEach(function(w){w.style.display='none';});list.forEach(function(w,i){if(Math.floor(i/N)+1===page)w.style.display='flex';});counts();if(pg){pg.innerHTML='';for(var k=1;k<=pages;k++){var a=document.createElement('a');a.className='chip'+(k===page?' on':'');a.href='#';a.textContent=k;a.style.cssText='min-width:44px;justify-content:center;padding:0';if(k===page)a.setAttribute('aria-current','page');(function(k){a.addEventListener('click',function(e){e.preventDefault();page=k;render();scrollTo({top:yn.getBoundingClientRect().top+scrollY-140,behavior:'smooth'});});})(k);pg.appendChild(a);}pg.style.display=pages>1?'flex':'none';}var g=document.querySelector('.pf-empty');if(g)g.style.display=list.length?'none':'block';}function bind(nav,set){nav.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();nav.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current');});c.classList.add('on');c.setAttribute('aria-current','true');set(c);page=1;render();});});}bind(yn,function(c){Y=c.dataset.y;});bind(tn,function(c){T=c.dataset.t;});render();})();
+</script>
+
+</body>
+</html>

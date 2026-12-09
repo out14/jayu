@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회사 소개 | 자유로운소프트</title>
+<script>try{if(sessionStorage.getItem('jy-intro')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('jy-intro','1')}}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+body{margin:0;background:#fff}
+a{color:#1F7F98}a:hover{color:#17687D}
+
+/* ---- C안 공통 ---- */
+.to-top{position:fixed;right:40px;bottom:40px;z-index:45;width:64px;height:64px;box-sizing:border-box;border:2px solid #111;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:15px;font-weight:500;letter-spacing:.02em;text-decoration:none}
+.to-top svg{position:absolute;left:50%;top:-14px;transform:translateX(-50%);color:#111}
+.to-top:hover{background:#111;color:#fff}
+.in,.rv,.ln>span,.drift{animation:none !important;opacity:1 !important;transform:none !important}
+header.site-header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;animation:hdr-bg2 linear both;animation-timeline:scroll(root);animation-range:0 160px}
+header.site-header.scrolled{background:#2b313d}
+@keyframes hdr-bg2{from{background:rgba(43,49,61,0)}to{background:#2b313d}}
+.gf{transform-box:fill-box;transform-origin:center;animation:gf-float 6s ease-in-out infinite alternate}
+.gf2{animation-duration:7s;animation-delay:-2s}.gf3{animation-duration:8s;animation-delay:-4s}.gf4{animation-duration:6.5s;animation-delay:-1s}.gf5{animation-duration:5.5s;animation-delay:-3s}.gf6{animation-duration:7.5s;animation-delay:-5s}.gf7{animation-duration:6s;animation-delay:-2.5s}
+@keyframes gf-float{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+@keyframes gf-up{to{translate:0 -70px}}
+@keyframes gf-down{to{translate:0 50px}}
+.gf1,.gf3,.gf5,.gf7{animation-name:gf-float,gf-up;animation-duration:6s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 900px}
+.gf2,.gf4,.gf6{animation-name:gf-float,gf-down;animation-duration:7s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 900px}
+.hero-geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3}
+.pfc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:0 110px 40px 36px;aspect-ratio:4/3;overflow:hidden;background:#222;color:#fff;border-radius:0}
+.pfc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
+.pfc::after{content:"";position:absolute;inset:0;background:rgba(20,24,34,.55);transition:background .35s}
+.pfc-c,.pfc-t{position:relative;z-index:1}
+.pfc,.pfc:hover,.pfc:focus,.pfc *{text-decoration:none !important}
+.pfc-arr{position:absolute;z-index:1}
+.pfc-c{font-size:17px;font-weight:800;color:#5FD3F5;line-height:1.2}
+.pfc-t{font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;color:#fff}
+.pfc-arr{right:36px;bottom:50px;width:44px;height:2px;background:#fff;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.pfc-arr::after{content:"";position:absolute;right:1px;top:-6px;width:14px;height:14px;box-sizing:border-box;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.pfc:hover img{opacity:0}
+.pfc:hover::after{background:#7A16F5}
+.pfc:hover .pfc-arr,.pfc:focus-visible .pfc-arr{opacity:1;transform:none}
+.pfc:focus-visible::after{background:#7A16F5}
+@media (max-width:900px){.pfc{padding:0 80px 28px 24px}.pfc-t{font-size:21px}}
+.pf-grid{position:relative}
+@supports (animation-timeline: scroll()){
+.gf1,.gf3,.gf5{animation-name:gf-float,gf-up;animation-duration:6s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+.gf2,.gf4,.gf6{animation-name:gf-float,gf-down;animation-duration:7s,auto;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,1;animation-direction:alternate,normal;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+}
+.dark,.sec.dark{background:#323948 !important}
+.subhero{background:#323948 !important}
+.subhero .wrap{align-items:center;text-align:center}
+.subhero .wrap>nav{justify-content:center}
+.subhero .wrap>p.in{max-width:760px !important}
+.subhero .wrap>div{justify-content:center}
+.subhero .wrap>dl{align-self:stretch;text-align:left}
+.pfc.work{gap:12px;color:#fff !important}
+.pfc.work .thumb{display:none}
+div:has(>.pfc){gap:8px !important}
+
+
+/* ---- 현행 홈페이지 스타일 (About) ---- */
+.lbl{color:#1BA8C8 !important;text-transform:uppercase;font-weight:800 !important;letter-spacing:.02em}
+.h2{font-weight:800}
+section[style*="#3EB1CE"] .lbl{color:#fff !important}
+.wm{position:relative;overflow:hidden}
+.wm::before{content:"JAYUROUN";position:absolute;right:-60px;top:46%;font-size:240px;line-height:1;font-weight:900;color:#F3F4F6;letter-spacing:.02em;pointer-events:none;z-index:0}
+.wm .wrap{position:relative;z-index:1}
+
+.wwd .svc{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;transition:transform .3s}
+.wwd .svc:hover{transform:translateY(-4px)}
+.wwd .art{height:168px;align-self:stretch;display:flex;align-items:center;justify-content:center;background:transparent !important}
+.wwd .svc h3{color:#0B0D12 !important}.wwd .svc p{color:#3A3F4B !important}
+.wwd svg [stroke="#FFFFFF"]{stroke:#AEB9DA}
+
+.vl{background:#fff;color:#0B0D12;padding:120px 0;overflow:hidden}
+.vl-head{display:flex;flex-direction:column;gap:18px;align-items:flex-start;text-align:left}
+.vl-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 64px}
+.vl-sub{flex:0 1 540px;margin:0;font-size:16px;line-height:1.75;color:#3A3F4B}
+.vl-row{position:relative;margin-top:62px}
+.vl-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.vl-row li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.vl-ill{height:160px;display:flex;align-items:flex-end;justify-content:center}
+.vl-ill img{display:block;height:auto;max-height:160px}
+.vl-row strong{margin-top:30px;font-size:34px;font-weight:900;letter-spacing:-0.01em;line-height:1;position:relative;z-index:1;color:#0B0D12}
+.vl-line{position:absolute;left:0;right:calc(50% - 50vw);top:208px;height:14px;background:linear-gradient(90deg,#3EB1CE,#4F7CFF 55%,#8B5CF6)}
+.vl-row p{margin:26px 0 0;font-size:15px;line-height:1.16;color:#3A3F4B}
+@media (max-width:900px){.vl-row ul{grid-template-columns:repeat(2,1fr);row-gap:56px}.vl-line{display:none}}
+.vl-row ul{grid-template-columns:repeat(3,1fr) !important}
+.vl-row strong{font-size:26px !important}
+section[style*="#3EB1CE"] .lead-d{color:rgba(255,255,255,.9) !important}
+
+.hist .steps>li{border-top:0 !important;align-items:center;text-align:center}
+.hist .steps>li>span:first-child{left:50% !important;margin-left:-4.5px}
+.hist .steps::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(62,177,206,.4),rgba(79,124,255,.5) 50%,rgba(139,92,246,.5))}
+.hist-scroll{margin:0 calc(50% - 50vw);overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;padding-top:6px}
+.hist-scroll::-webkit-scrollbar{display:none}
+.hist-scroll.drag{cursor:grabbing}
+.hist-scroll.drag *{user-select:none;pointer-events:none}
+.hist-scroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.hist-scroll .steps{padding:0 calc((100vw - min(100vw,1240px))/2 + 32px) 8px calc((100vw - min(100vw,1240px))/2 + 32px - 120px + 39px) !important}
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orbs span{position:absolute;border-radius:50%;filter:blur(10px);animation:orb-drift 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes orb-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(60px,-40px,0) scale(1.12)}100%{transform:translate3d(-40px,30px,0) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.orbs span{animation:none}}
+.grad-rv{display:inline-block;padding-right:.06em;background:linear-gradient(90deg,#3EB1CE,#4F7CFF 55%,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gradrv 1.4s cubic-bezier(.2,.7,.2,1) .3s both}
+@supports (animation-timeline: view()){.grad-rv{animation:gradrv linear both;animation-timeline:view();animation-range:entry 20% cover 45%}}
+@keyframes gradrv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.grad-rv{animation:none}}
+
+
+/* mobile menu (site build) */
+@media (max-width:820px){
+  header.open{background:#04060B}
+  header.open .nav{display:flex !important;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0 !important;padding:8px 32px 24px;background:#04060B;border-top:1px solid rgba(255,255,255,.12)}
+  header.open .nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+
+.no-intro .intro{display:none}.no-intro .hero-intro [style*="animation-delay"]{animation-delay:.15s !important}.no-intro .draw{animation-delay:0s !important;animation-duration:1.6s !important}.no-intro .cue i{animation-delay:1s !important}</style>
+</head>
+<body>
+<div class="pa" style="width:100%;background:#fff">
+<header class="site-header" style="position:fixed;top:0;left:0;right:0;z-index:40">
+<div class="wrap" style="display:flex;align-items:center;gap:40px;height:84px">
+<a href="index.html" aria-label="주식회사 자유로운소프트 홈" style="display:flex;align-items:center;min-height:44px"><img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:42px;width:auto;display:block"></a>
+<nav class="nav" aria-label="주 메뉴" style="display:flex;gap:36px;flex:1 1 auto;justify-content:center"><a href="about.html" class="on" aria-current="page">회사 소개</a><a href="business.html">사업 분야</a><a href="portfolio.html">포트폴리오</a><a href="ai-data.html">AI·데이터</a></nav>
+<a class="btn b-ghost hcta" href="contact.html" style="min-height:42px;padding:0 20px;font-size:14px">프로젝트 문의</a>
+<button class="menu" type="button" aria-expanded="false" aria-label="메뉴 열기" style="margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;color:#fff"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"></path></svg></button>
+</div>
+</header>
+<section class="ptitle" style="background:#323948;padding:184px 0 110px;position:relative;overflow:hidden">
+<svg class="hero-geo" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="hsh"><stop offset="0" stop-color="#141824" stop-opacity=".8"></stop><stop offset=".55" stop-color="#141824" stop-opacity=".3"></stop><stop offset="1" stop-color="#141824" stop-opacity="0"></stop></radialGradient></defs><ellipse cx="40" cy="126" rx="94" ry="26" fill="url(#hsh)" opacity="0.72"></ellipse><ellipse cx="1180" cy="434" rx="114" ry="32" fill="url(#hsh)" opacity="0.72"></ellipse><ellipse cx="330" cy="470" rx="117" ry="35" fill="url(#hsh)" opacity="0.64"></ellipse><ellipse cx="1320" cy="106" rx="73" ry="20" fill="url(#hsh)" opacity="0.56"></ellipse><ellipse cx="760" cy="577" rx="62" ry="17" fill="url(#hsh)" opacity="0.48"></ellipse><ellipse cx="980" cy="60" rx="91" ry="26" fill="url(#hsh)" opacity="0.56"></ellipse><g class="gf gf1"><polygon points="117.9,85.0 40.0,130.0 40.0,40.0 117.9,-5.0" fill="#2B3143"></polygon><polygon points="-37.9,85.0 40.0,130.0 40.0,40.0 -37.9,-5.0" fill="#3A4257"></polygon><polygon points="40.0,-50.0 117.9,-5.0 40.0,40.0 -37.9,-5.0" fill="#465069"></polygon></g><g class="gf gf2"><polygon points="1275.3,385.0 1180.0,440.0 1180.0,330.0 1275.3,275.0" fill="#2B3143"></polygon><polygon points="1084.7,385.0 1180.0,440.0 1180.0,330.0 1084.7,275.0" fill="#3A4257"></polygon><polygon points="1180.0,220.0 1275.3,275.0 1180.0,330.0 1084.7,275.0" fill="#465069"></polygon></g><g class="gf gf3"><polygon points="245.8,390.1 245.8,349.9 245.8,229.9 245.8,270.1" fill="#3A4257"></polygon><polygon points="414.2,390.1 364.9,418.6 364.9,298.6 414.2,270.1" fill="#2B3143"></polygon><polygon points="295.1,418.6 245.8,390.1 245.8,270.1 295.1,298.6" fill="#3A4257"></polygon><polygon points="364.9,418.6 295.1,418.6 295.1,298.6 364.9,298.6" fill="#333B50"></polygon><polygon points="364.9,298.6 295.1,298.6 245.8,270.1 245.8,229.9 295.1,201.4 364.9,201.4 414.2,229.9 414.2,270.1" fill="#465069"></polygon></g><g class="gf gf4"><polygon points="1380.6,75.0 1320.0,110.0 1320.0,40.0 1380.6,5.0" fill="#2B3143"></polygon><polygon points="1259.4,75.0 1320.0,110.0 1320.0,40.0 1259.4,5.0" fill="#3A4257"></polygon><polygon points="1320.0,-30.0 1380.6,5.0 1320.0,40.0 1259.4,5.0" fill="#465069"></polygon></g><g class="gf gf5"><polygon points="812.0,550.0 760.0,580.0 760.0,520.0 812.0,490.0" fill="#2B3143"></polygon><polygon points="708.0,550.0 760.0,580.0 760.0,520.0 708.0,490.0" fill="#3A4257"></polygon><polygon points="760.0,460.0 812.0,490.0 760.0,520.0 708.0,490.0" fill="#465069"></polygon></g><g class="gf gf6"><polygon points="922.8,-7.0 901.9,-52.1 901.9,-151.1 922.8,-106.0" fill="#3A4257"></polygon><polygon points="1058.1,-27.9 1000.9,5.1 1000.9,-93.9 1058.1,-126.9" fill="#2B3143"></polygon><polygon points="1000.9,5.1 922.8,-7.0 922.8,-106.0 1000.9,-93.9" fill="#333B50"></polygon><polygon points="1000.9,-93.9 922.8,-106.0 901.9,-151.1 959.1,-184.1 1037.2,-172.0 1058.1,-126.9" fill="#465069"></polygon></g></svg>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><span class="lbl">About us</span><h1 style="margin:0;font-size:64px;line-height:1.1;font-weight:900;letter-spacing:-0.02em;color:#fff">회사 소개</h1><p class="lead" style="margin:8px 0 0;max-width:760px;color:rgba(255,255,255,.78)">자유로운소프트는 공공 SI, 기업 업무 시스템, 웹·앱 서비스, AI·데이터 구축을 하는 소프트웨어 개발 회사입니다.<br>기획과 디자인, 개발, 운영까지 외주 없이 한 팀이 직접 수행합니다.</p></div>
+</section>
+
+<section class="sec" style="background: #fff; color: #0B0D12; text-align: left; padding: 120px 0; padding-top: 100px">
+<div class="wrap" style="display: flex; flex-wrap: nowrap; gap: 80px; align-items: center; flex-direction: column">
+<div class="rv" style="flex: none; display: flex; flex-direction: column; gap: 30px">
+
+<h2 class="h2" style="text-align: center; color: #0B0D12; font-size: 48px"><span class="grad-rv">자유롭게 일한다는 것은</span><br>끝까지 책임진다는 뜻입니다</h2>
+<p class="lead" style="text-align: center; color: #5a6070">우리는 일정과 품질에 대한 약속을 먼저 지키고, 그 위에서 각자가 가장 잘하는 방식으로 일합니다.<br>고객에게는 이 태도가 "끝까지 연락이 닿는 팀, 결과물을 설명해 주는 팀"으로 전달되기를 바랍니다.</p>
+</div>
+<img src="assets/c/about-people.svg" alt="자유롭게 일하는 사람들 일러스트" style="display: block; width: 640px; max-width: 100%; height: auto; margin-bottom: -120px">
+</div>
+</section>
+
+<section class="sec wwd" style="padding:120px 0;background:#F3F5F8">
+<div class="wrap" style="display:flex;flex-direction:column;gap:64px">
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:18px"><span class="lbl">Experience</span><h2 class="h2">데이터·AI·플랫폼 구축 경험</h2></div>
+<p class="lead" style="margin:0;white-space:nowrap">데이터 구축부터 AI 기능, 업무 플랫폼까지 직접 만들어 운영한 경험이 있습니다.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px"><div class="svc rv"><div class="art"><svg width="100%" height="100%" viewBox="40 8 200 120" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+<g transform="translate(78 36)"><rect x="0" y="0" width="56" height="70" fill="#FFFFFF"></rect><ellipse cx="28" cy="70" rx="28" ry="9" fill="#FFFFFF"></ellipse><ellipse cx="28" cy="0" rx="28" ry="9" fill="#DCE6FF"></ellipse><path d="M0 23 a28 9 0 0 0 56 0 M0 46 a28 9 0 0 0 56 0" stroke="#5257E5" stroke-width="3" fill="none"></path><circle cx="46" cy="36" r="3" fill="#8124F5"></circle><circle cx="46" cy="59" r="3" fill="#8124F5"></circle></g>
+<g transform="translate(150 30)"><rect width="56" height="70" rx="4" fill="#FFFFFF"></rect><rect x="8" y="10" width="28" height="4" fill="#5257E5"></rect><rect x="8" y="20" width="40" height="3" fill="#DCE6FF"></rect><rect x="8" y="27" width="34" height="3" fill="#DCE6FF"></rect><rect x="8" y="40" width="8" height="20" fill="#5257E5"></rect><rect x="20" y="32" width="8" height="28" fill="#8124F5"></rect><rect x="32" y="44" width="8" height="16" fill="#5257E5"></rect><rect x="44" y="36" width="6" height="24" fill="#DCE6FF"></rect></g>
+<path d="M136 66 h12" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3"></path><path d="M144 62 l5 4 -5 4" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
+</svg></div><h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.03em">데이터 구축</h3><p class="lead" style="font-size:15px;line-height:1.4;margin:0">낙상 위험동작 학습데이터를 구축하고<br>반도체 센서 데이터를 정제·라벨링했습니다.</p></div><div class="svc rv"><div class="art"><svg width="100%" height="100%" viewBox="-27.3 -13.5 264.2 158.5" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true"><g><rect x="112" y="34" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="112" y="104" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="94" y="52" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="164" y="52" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="124" y="34" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="124" y="104" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="94" y="64" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="164" y="64" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="136" y="34" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="136" y="104" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="94" y="76" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="164" y="76" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="148" y="34" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="148" y="104" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="94" y="88" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="164" y="88" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="160" y="34" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="160" y="104" width="4" height="10" rx="1" fill="#2B2F6B"></rect><rect x="94" y="100" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="164" y="100" width="10" height="4" rx="1" fill="#2B2F6B"></rect><rect x="102" y="42" width="64" height="64" rx="8" fill="#5257E5"></rect><rect x="114" y="54" width="40" height="40" rx="4" fill="#8124F5"></rect><text x="134" y="80" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="16" font-weight="800" fill="#fff">AI</text></g><line x1="40" y1="40" x2="64" y2="22" stroke="#FFFFFF" stroke-width="2"></line><line x1="64" y1="22" x2="70" y2="56" stroke="#FFFFFF" stroke-width="2"></line><line x1="40" y1="40" x2="70" y2="56" stroke="#FFFFFF" stroke-width="2"></line><line x1="70" y1="56" x2="46" y2="74" stroke="#FFFFFF" stroke-width="2"></line><line x1="40" y1="40" x2="46" y2="74" stroke="#FFFFFF" stroke-width="2"></line><circle cx="40" cy="40" r="4.5" fill="#2B2F6B"></circle><circle cx="64" cy="22" r="4.5" fill="#2B2F6B"></circle><circle cx="70" cy="56" r="6" fill="#8124F5"></circle><circle cx="46" cy="74" r="4.5" fill="#2B2F6B"></circle><path d="M76 58 Q90 60 94 66" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3" fill="none"></path></svg></div><h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.03em">AI 기능 개발</h3><p class="lead" style="font-size:15px;line-height:1.4;margin:0">매칭 AI와 분석 결과에 맞춘<br>콘텐츠 추천 기능을 개발했습니다.</p></div><div class="svc rv"><div class="art"><svg width="100%" height="100%" viewBox="22.0 -1.0 280.0 168.0" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true"><rect x="92" y="24" width="140" height="92" rx="6" fill="#2B2F6B"></rect><rect x="98" y="30" width="128" height="80" rx="3" fill="#FFFFFF"></rect><rect x="150" y="116" width="24" height="22" fill="#2B2F6B"></rect><rect x="134" y="136" width="56" height="6" rx="3" fill="#2B2F6B"></rect><rect x="108" y="78" width="9" height="22" rx="1.5" fill="#5257E5"></rect><rect x="122" y="64" width="9" height="36" rx="1.5" fill="#5257E5"></rect><rect x="136" y="72" width="9" height="28" rx="1.5" fill="#5257E5"></rect><rect x="150" y="52" width="9" height="48" rx="1.5" fill="#8124F5"></rect><rect x="164" y="60" width="9" height="40" rx="1.5" fill="#5257E5"></rect><circle cx="198" cy="58" r="16" fill="#DCE6FF"></circle><path d="M198 58 L198 42 A16 16 0 0 1 212 66 Z" fill="#8124F5"></path><rect x="186" y="84" width="28" height="3" fill="#DCE6FF"></rect><rect x="186" y="91" width="20" height="3" fill="#DCE6FF"></rect><rect x="104" y="36" width="40" height="4" rx="2" fill="#5257E5"></rect></svg></div><h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.03em">업무 플랫폼 개발</h3><p class="lead" style="font-size:15px;line-height:1.4;margin:0">여러 경로의 민원을 한곳에서<br>배정·처리하는 시스템을 구현했습니다.</p></div></div>
+</div>
+</section>
+
+<section class="vl" style="padding:120px 0">
+<div class="wrap">
+<div class="vl-top"><div class="vl-head"><span class="lbl">Our Strength</span><h2 class="h2">이렇게 일합니다</h2></div><p class="lead" style="margin: 0; white-space: nowrap">대화하고, 끝까지 운영하고, 공공과 기업을 모두 이해하는 팀입니다.</p></div>
+<div class="vl-row"><span class="vl-line" aria-hidden="true"></span><ul><li><div class="vl-ill"><img src="assets/c/s-talk.svg" alt="목표와 체크리스트 말풍선을 두고 대화하는 두 사람 일러스트"></div><strong>목적이 분명한 대화</strong><p>무엇을 결정할지 분명한 대화로<br>결과물의 완성도를 높입니다.</p></li><li><div class="vl-ill"><img src="assets/c/s-team.svg" alt="개발과 운영을 잇는 순환 화살표와 팀원 일러스트"></div><strong>개발과 운영을 모두 아는 팀</strong><p>외주 개발과 자사 솔루션 운영을<br>모두 해 본 팀이 설계합니다.</p></li><li><div class="vl-ill"><img src="assets/c/s-both.svg" alt="관공서와 기업 빌딩 사이의 개발자 일러스트"></div><strong>공공&amp;기업을 경험한 개발자</strong><p>지자체와 기업 프로젝트를<br>모두 수행한 개발자가 함께합니다.</p></li></ul></div>
+</div>
+</section>
+
+<section class="hist" style="background: #323948; color: #fff; padding: 120px 0; overflow: hidden; position: relative; padding-top: 100px; padding-bottom: 100px">
+<div class="orbs" aria-hidden="true"><span style="left:-8%;top:-30%;width:560px;height:560px;background:radial-gradient(circle at 50% 50%,rgba(79,124,255,.42),rgba(79,124,255,0) 68%);animation-duration:16s"></span><span style="left:12%;top:-12%;width:440px;height:440px;background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.40),rgba(139,92,246,0) 68%);animation-duration:21s;animation-delay:-6s"></span><span style="left:0%;top:-40%;width:320px;height:320px;background:radial-gradient(circle at 50% 50%,rgba(62,177,206,.30),rgba(62,177,206,0) 68%);animation-duration:18s;animation-delay:-11s"></span></div>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:60px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 80px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; text-align: left"><span class="lbl">History</span><h2 class="h2" style="color:#fff">연혁</h2></div>
+</div>
+<div class="hist-scroll"><ol class="steps rv" style="position:relative;list-style:none;margin:0;display:grid;grid-template-columns:repeat(7,240px);column-gap:36px;width:max-content"><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#3EB1CE"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#3EB1CE">2020</span><span style="font-size:17px;font-weight:600;line-height:1.35">주식회사 자유로운소프트 설립</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#449FDE"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#449FDE">2021</span><span style="font-size:17px;font-weight:600;line-height:1.35">첫 공공 프로젝트 수행</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">전자정부 표준프레임워크 기반 구축</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#498EEF"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#498EEF">2022</span><span style="font-size:17px;font-weight:600;line-height:1.35">기업 업무 시스템 구축</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">ERP·CRM 개발 프로젝트 수행</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#4F7CFF"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#4F7CFF">2023</span><span style="font-size:17px;font-weight:600;line-height:1.35">AI 매칭·추천 엔진 개발</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">자체 솔루션 고도화</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#6371FC"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#6371FC">2024</span><span style="font-size:17px;font-weight:600;line-height:1.35">공공 SI 사업 확대</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">지방자치단체 업무 시스템 구축</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#7767F9"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#7767F9">2025</span><span style="font-size:17px;font-weight:600;line-height:1.35">데이터 구축 사업 다수 수행</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">산업별 학습데이터 정제·라벨링</span></li><li style="position:relative;padding-top:32px;display:flex;flex-direction:column;gap:10px"><span style="position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #8B5CF655"></span><span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:#8B5CF6">2026</span><span style="font-size:17px;font-weight:600;line-height:1.35">AI·데이터 사업 확대</span><span style="font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)">기업 맞춤형 AI 엔진 개발 프로젝트 수행</span></li></ol></div>
+</div>
+</section>
+
+
+
+<section class="sec" style="padding-top:0;padding-bottom:80px">
+<div class="rv" style="height:420px;position:relative;overflow:hidden;background:#EEF1F4"><img src="assets/map.jpg" alt="자유로운소프트 지사 위치 지도 (송도)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="wrap rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 40px;margin-top:60px">
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="flex: none; display: flex; margin-top: -10px; margin-bottom: 0px"><svg width="33" height="33" viewBox="0 0 22 22" fill="none" stroke="#1BA8C8" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 11 3.5l8 7"></path><path d="M5 9v9.5h12V9"></path><path d="M9 18.5v-5h4v5"></path></svg></span><div style="display: flex; flex-direction: column; gap: 12px"><span class="lbl" style="color: rgb(90, 96, 112)">본사</span><span style="font-size: 17px; line-height: 1.2">서울특별시 금천구 가산디지털1로 168,<br>C동 513호 (가산동, 우림라이온스밸리)</span></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="flex: none; display: flex; margin-top: -10px"><svg width="33" height="33" viewBox="0 0 22 22" fill="none" stroke="#1BA8C8" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V3.5h9v16"></path><path d="M13 8.5h5v11"></path><path d="M2.5 19.5h17"></path><path d="M7 7h3M7 10h3M7 13h3"></path></svg></span><div style="display: flex; flex-direction: column; gap: 12px"><span class="lbl" style="color: rgb(90, 96, 112)">지사</span><span style="font-size: 17px; line-height: 1.2">인천광역시 연수구 송도과학로 70,<br>2713~7호 (송도동, 송도AT센터)</span></div></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><span style="flex: none; display: flex; margin-top: -10px"><svg width="33" height="33" viewBox="0 0 22 22" fill="none" stroke="#1BA8C8" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="10" height="17" rx="2"></rect><path d="M9.5 5h3"></path><circle cx="11" cy="16.5" r="0.8" fill="#1BA8C8"></circle></svg></span><div style="display: flex; flex-direction: column; gap: 12px"><span class="lbl" style="color:#5A6070">Contact</span><span style="font-size: 17px; line-height: 1.2">TEL&nbsp; &nbsp; &nbsp; 1599-7403<br>EMAIL&nbsp; jin@jayuroun.com</span></div></div>
+</div>
+</section>
+<section style="background:#3EB1CE;color:#fff;padding:84px 0;position:relative;overflow:hidden">
+<div class="wrap rv" style="position:relative;display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 560px;display:flex;flex-direction:column;gap:18px">
+<span class="lbl" style="color:#fff;opacity:.85">Contact</span>
+<h2 class="h2">진행 중인 고민을<br>편하게 이야기해 주세요</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px">
+<a class="btn b-dark" href="#">프로젝트 문의</a>
+<a class="btn b-ghost" href="#">회사소개서 받기</a>
+</div>
+</div>
+<img src="assets/c/contact.png" alt="확성기와 사람들 일러스트" style="display: block; width: 400px; height: auto; flex: 0 0 auto">
+</div>
+</section>
+<footer style="background: #05070C; color: rgba(255,255,255,.55); padding: 56px 0; position: relative">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;font-size:14px;line-height:1.8">
+<img src="assets/logo-white.png" alt="주식회사 자유로운소프트" style="height:36px;width:auto;display:block">
+<div style="flex:1 1 420px"><span>자유로운소프트 · 대표 홍진희 · 사업자등록번호 458-81-01454<br>서울특별시 금천구 가산디지털1로 168, C동 513호 (가산동, 우림라이온스밸리) · TEL 1599-7403 · jin@jayuroun.com</span><div style="margin-top:10px;color:rgba(255,255,255,.4)">Copyrightⓒ 2020. All rights reserved.</div></div>
+</div>
+<a href="#" class="to-top" aria-label="페이지 맨 위로" style="position: absolute; left: 1336px; top: -30px; bottom: 40px"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 27V2M2 8l6-6 6 6"></path></svg><span>TOP</span></a></footer>
+</div>
+<script>
+document.querySelectorAll('.menu').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('header');var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');});});
+(function(){var im=document.querySelector('.hero-px');if(!im||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;function f(){var p=Math.min(1,Math.max(0,scrollY/900));im.style.transform='translateY('+(-4+10*p)+'%) scale(1.12)';}addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('.hero-intro');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var t=h.querySelector('h1'),c=h.querySelector('.cue');function f(){var p=Math.min(1,Math.max(0,scrollY/480)),H=Math.min(innerHeight,1400);h.style.height=(H+(740-H)*p)+'px';h.style.paddingTop=(120-16*p)+'px';h.style.paddingBottom=(80-32*p)+'px';var a=Math.min(108,Math.max(42,innerWidth*0.076)),b=Math.min(78,Math.max(36,innerWidth*0.054));t.style.fontSize=(a+(b-a)*p)+'px';var w=h.querySelector('.hero-wrap');if(w)w.style.maxWidth=(1344-104*p)+'px';if(c)c.style.opacity=1-Math.min(1,scrollY/160);}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+(function(){var h=document.querySelector('.site-header');if(!h||(window.CSS&&CSS.supports('animation-timeline: scroll()')))return;function f(){h.classList.toggle('scrolled',scrollY>40);var w=h.querySelector('.wrap');if(document.querySelector('.hero-intro')&&w){var p=Math.min(1,Math.max(0,scrollY/480));w.style.maxWidth=(1344-104*p)+'px';}}addEventListener('scroll',f,{passive:true});f();})();
+(function(){document.querySelectorAll('label.drop').forEach(function(d){var inp=d.querySelector('input[type=file]'),nm=d.querySelector('.drop-name');function show(fs){nm.textContent=fs&&fs.length?[].map.call(fs,function(f){return f.name;}).join(', '):'';}function on(v){d.style.borderColor=v?'#3EB1CE':'';d.style.background=v?'#EEF8FB':'';}['dragenter','dragover'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(1);});});['dragleave','drop'].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();on(0);});});d.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files.length){try{inp.files=e.dataTransfer.files;}catch(_){}show(e.dataTransfer.files);}});inp.addEventListener('change',function(){show(inp.files);});});})();
+(function(){var shots=document.querySelectorAll('.shot[data-full]');if(!shots.length)return;var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','화면 크게 보기');lb.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';document.body.appendChild(lb);var im=lb.querySelector('img'),cl=lb.querySelector('button'),last=null;function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}shots.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.getAttribute('data-full');im.alt=a.querySelector('img').alt;lb.classList.add('on');document.body.style.overflow='hidden';cl.focus();});});lb.addEventListener('click',function(e){if(e.target!==im)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
+(function(){var gs=document.querySelectorAll('svg g.cta-ht');if(!gs.length)return;var BL=[[1235,120,230,0],[820,20,270,-1.8],[150,340,215,-3.4]],GAP=8,HT=3.4;var dots=[];BL.forEach(function(b){var cx=b[0],cy=b[1],R=b[2],off=b[3];for(var y=cy-R;y<=cy+R;y+=GAP)for(var x=cx-R;x<=cx+R;x+=GAP){if(x<-10||x>1450||y<-10||y>410)continue;var dd=(Math.abs(x-cx)+Math.abs(y-cy))/R;if(dd>1)continue;var f=Math.pow(1-dd,1.2);dots.push([x,y,0.35+2.1*f,0.1+0.38*f,dd,off]);}});var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;gs.forEach(function(g){var svg=g.ownerSVGElement;var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';svg.parentNode.insertBefore(cv,svg);svg.style.display='none';var ctx=cv.getContext('2d'),W=0,H=0,vis=true;function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}size();addEventListener('resize',size);if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{rootMargin:'100px'}).observe(cv);function sm(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v);}function draw(ts){if(vis||rm){var t=ts/1000,k=Math.max(W/1440,H/400),ox=(W-1440*k)/2,oy=(H-400*k)/2;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';for(var i=0;i<dots.length;i++){var p=dots[i];var s=1;if(!rm){var ph=0.5-0.5*Math.cos(Math.PI*((t+p[5])/HT));s=0.5+0.75*sm((ph-p[4])/0.16+0.5);}ctx.globalAlpha=p[3];ctx.beginPath();ctx.arc(ox+p[0]*k,oy+p[1]*k,p[2]*s*k,0,6.2832);ctx.fill();}ctx.globalAlpha=1;}if(!rm)requestAnimationFrame(draw);}requestAnimationFrame(draw);});})();
+/* prevent-hash */document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+(function(){var yn=document.querySelector('nav[aria-label="연도 필터"]'),tn=document.querySelector('nav[aria-label="사업 종류 필터"]');if(!yn||!tn)return;var pg=document.querySelector('nav[aria-label="페이지"]');var cards=[].slice.call(document.querySelectorAll('.work[data-pg]'));var Y='all',T='all',page=1,N=12;function okY(w,y){return y==='all'||w.dataset.year===y;}function okT(w,t){return t==='all'||(' '+w.dataset.tags+' ').indexOf(' '+t+' ')>-1;}function counts(){yn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,c.dataset.y)&&okT(w,T);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});tn.querySelectorAll('.chip').forEach(function(c){var n=cards.filter(function(w){return okY(w,Y)&&okT(w,c.dataset.t);}).length;c.querySelector('.cnt').textContent=n;c.classList.toggle('off',n===0&&!c.classList.contains('on'));});}function render(){var list=cards.filter(function(w){return okY(w,Y)&&okT(w,T);});var pages=Math.max(1,Math.ceil(list.length/N));if(page>pages)page=pages;cards.forEach(function(w){w.style.display='none';});list.forEach(function(w,i){if(Math.floor(i/N)+1===page)w.style.display='flex';});counts();if(pg){pg.innerHTML='';for(var k=1;k<=pages;k++){var a=document.createElement('a');a.className='chip'+(k===page?' on':'');a.href='#';a.textContent=k;a.style.cssText='min-width:44px;justify-content:center;padding:0';if(k===page)a.setAttribute('aria-current','page');(function(k){a.addEventListener('click',function(e){e.preventDefault();page=k;render();scrollTo({top:yn.getBoundingClientRect().top+scrollY-140,behavior:'smooth'});});})(k);pg.appendChild(a);}pg.style.display=pages>1?'flex':'none';}var g=document.querySelector('.pf-empty');if(g)g.style.display=list.length?'none':'block';}function bind(nav,set){nav.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();nav.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current');});c.classList.add('on');c.setAttribute('aria-current','true');set(c);page=1;render();});});}bind(yn,function(c){Y=c.dataset.y;});bind(tn,function(c){T=c.dataset.t;});render();})();
+</script>
+
+<script>(function(){document.querySelectorAll('.hist-scroll').forEach(function(el){var d=null;el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;d={x:e.clientX,s:el.scrollLeft};el.classList.add('drag');e.preventDefault();});addEventListener('pointermove',function(e){if(!d)return;el.scrollLeft=d.s-(e.clientX-d.x);});addEventListener('pointerup',function(){if(!d)return;d=null;el.classList.remove('drag');});});})();</script>
+</body>
+</html>
